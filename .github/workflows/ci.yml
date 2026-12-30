@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        board: [stm32h735g-dk]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.board }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build for the computer
+        run: cargo build
+      - name: Build for the board
+        run: cargo build --release --target thumbv7em-none-eabihf
