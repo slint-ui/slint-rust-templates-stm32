@@ -7,6 +7,7 @@ The same application also runs on your computer.
 
 - [Rust](https://www.rust-lang.org/learn/get-started)
 - [probe-rs](https://probe.rs), which writes the application to the board
+- On Linux, the development package of fontconfig, for example `libfontconfig-dev` on Debian and Ubuntu
 
 ## Get the Template
 
